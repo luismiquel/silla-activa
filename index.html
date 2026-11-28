@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="SillaActiva" />
-  <title>SillaActiva — 150 Ejercicios Seguros y Fáciles en Silla</title>
+  <title>SillaActiva — 200 Ejercicios Seguros y Fáciles en Silla</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -261,10 +261,10 @@
     <!-- PANTALLA DE INICIO -->
     <section id="homeScreen" class="space-y-6">
       <div class="card-box rounded-3xl p-5 sm:p-6 text-center space-y-3">
-        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">150 Ejercicios Seguros en Silla</h1>
+        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">200 Ejercicios Seguros en Silla</h1>
         <p class="opacity-90 text-base sm:text-lg">100 % sentado, sin complicaciones y guiado por voz en español.</p>
         <div class="flex flex-wrap justify-center gap-2 pt-1 text-sm sm:text-base font-bold">
-          <span class="px-3 py-1 rounded-full border border-current">✅ 150 ejercicios</span>
+          <span class="px-3 py-1 rounded-full border border-current">✅ 200 ejercicios</span>
           <span class="px-3 py-1 rounded-full border border-current">🏆 Sesiones: <span id="totalSessionsBadge">0</span></span>
           <span class="px-3 py-1 rounded-full border border-current">⏱️ Activo: <span id="totalMinutesBadge">0</span> min</span>
           <span class="px-3 py-1 rounded-full border border-current">🔥 Racha: <span id="streakBadge">0</span> días</span>
@@ -423,10 +423,10 @@
         <div id="planContent" class="space-y-4"></div>
       </div>
 
-      <!-- Buscador rápido entre los 150 ejercicios -->
+      <!-- Buscador rápido entre los 200 ejercicios -->
       <div class="card-box rounded-3xl p-4 sm:p-5 space-y-3">
         <label for="exerciseSearchInput" class="block text-lg sm:text-xl font-extrabold">
-          🔍 Buscar ejercicio entre los 150
+          🔍 Buscar ejercicio entre los 200
         </label>
         <div class="flex gap-2">
           <input
@@ -445,7 +445,7 @@
 
       <!-- Categorías de ejercicios -->
       <div class="space-y-3">
-        <h2 class="text-xl sm:text-2xl font-extrabold px-1">2. O elige una zona del cuerpo (15 ejercicios cada una)</h2>
+        <h2 class="text-xl sm:text-2xl font-extrabold px-1">2. O elige una zona del cuerpo (20 ejercicios cada una)</h2>
         <div id="categoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </div>
 
@@ -487,7 +487,7 @@
           <button onclick="goHome()" class="px-4 py-2.5 rounded-2xl border-2 border-current font-extrabold text-base">
             ⬅️ Volver
           </button>
-          <span id="catDetailBadge" class="px-3 py-1 rounded-full border border-current text-sm font-bold">15 ejercicios</span>
+          <span id="catDetailBadge" class="px-3 py-1 rounded-full border border-current text-sm font-bold">20 ejercicios</span>
         </div>
 
         <div class="text-center space-y-1">
@@ -498,7 +498,7 @@
 
         <button id="btnStartWholeCat" class="btn-primary w-full rounded-3xl p-5 text-xl shadow-lg flex items-center justify-center gap-3">
           <span>▶️</span>
-          <span id="btnStartWholeCatText">Hacer los 15 ejercicios seguidos</span>
+          <span id="btnStartWholeCatText">Hacer los 20 ejercicios seguidos</span>
         </button>
       </div>
 
@@ -620,13 +620,13 @@
   </main>
 
   <script>
-    // Catálogo completo de 150 ejercicios 100% en silla (15 ejercicios por categoría x 10 categorías)
+    // Catálogo completo de 200 ejercicios 100% en silla (20 ejercicios por categoría x 10 categorías)
     const CATEGORIES = [
       {
         id: "fuerza",
         name: "Fuerza y Tono en Silla",
         icon: "🏋️",
-        desc: "15 ejercicios de resistencia segura sin levantarte",
+        desc: "20 ejercicios de resistencia segura sin levantarte",
         exercises: [
           { name: "Press de pecho con resistencia", desc: "Con la espalda apoyada, empuja ambas manos al frente soltando el aire y vuelve despacio al pecho.", tip: "Seguridad: No aguantes la respiración al empujar; puedes sujetar una botella pequeña.", anim: "pulse", pose: "armsFront" },
           { name: "Remo con pausa atrás", desc: "Estira brazos al frente y tira de los codos hacia atrás apretando la espalda 3 segundos.", tip: "Seguridad: Mantén los hombros bajos lejos de las orejas.", anim: "pulse", pose: "biceps" },
@@ -642,14 +642,19 @@
           { name: "Extensión de tríceps hacia atrás", desc: "Inclina un poco el tronco recto y lleva las manos estiradas hacia atrás como empujando el aire.", tip: "Tonifica la parte posterior de los brazos sin pesas.", anim: "float", pose: "chairPush" },
           { name: "Elevación de rodilla con resistencia", desc: "Coloca tus manos sobre la rodilla derecha y haz fuerza suave hacia arriba mientras frenas con las manos 3 segundos.", tip: "Seguridad: Alterna pierna derecha e izquierda respirando continuo.", anim: "pulse", pose: "march" },
           { name: "Press vertical alterno controlado", desc: "Empuja una mano hacia el techo en 2 segundos y bájala en 3 segundos; alterna derecha e izquierda.", tip: "Seguridad: Sube solo hasta donde el hombro esté cómodo.", anim: "float", pose: "armsUp" },
-          { name: "Isométrico de glúteos sentado", desc: "Contrae ambos glúteos con firmeza durante 4 segundos como creciendo un centímetro en la silla y relaja.", tip: "Fortalece la base de apoyo sin mover las articulaciones.", anim: "pulse", pose: "core" }
+          { name: "Isométrico de glúteos sentado", desc: "Contrae ambos glúteos con firmeza durante 4 segundos como creciendo un centímetro en la silla y relaja.", tip: "Fortalece la base de apoyo sin mover las articulaciones.", anim: "pulse", pose: "core" },
+          { name: "Curl martillo con botellas ligeras", desc: "Con los pulgares mirando hacia arriba, sube ambas manos hacia los hombros y baja despacio.", tip: "Seguridad: Puedes hacerlo sin peso o con dos botellas pequeñas de agua.", anim: "float", pose: "biceps" },
+          { name: "Resistencia de abducción de rodillas", desc: "Coloca tus manos por fuera de las rodillas y empuja las piernas hacia afuera mientras frenas con las manos 4 segundos.", tip: "Fortalece la parte externa de las caderas con seguridad.", anim: "pulse", pose: "march" },
+          { name: "Empuje diagonal hacia arriba", desc: "Desde el hombro izquierdo empuja la mano derecha en diagonal hacia arriba y vuelve; cambia de lado.", tip: "Trabaja pecho, hombro y cintura a la vez.", anim: "float", pose: "armsUp" },
+          { name: "Sostén de pierna estirada con círculos", desc: "Estira una pierna al frente y dibuja 3 círculos lentos con el pie antes de bajar y cambiar.", tip: "Seguridad: Mantén la espalda bien apoyada en el respaldo.", anim: "pulse", pose: "legExt" },
+          { name: "Apretón de toalla enrollada", desc: "Sujeta una toalla enrollada con ambas manos frente al pecho y retuércela suavemente 4 segundos; cambia sentido.", tip: "Fortalece antebrazos, muñecas y pecho sin impacto.", anim: "pulse", pose: "armsFront" }
         ]
       },
       {
         id: "cuello",
         name: "Cuello y Hombros",
         icon: "🧣",
-        desc: "15 ejercicios suaves para aliviar tensión cervical",
+        desc: "20 ejercicios suaves para aliviar tensión cervical",
         exercises: [
           { name: "Giro suave de cuello", desc: "Mira despacio hacia la derecha, pasa por el centro y mira hacia la izquierda.", tip: "Seguridad: Movimiento lento, sin llegar nunca al límite de dolor.", anim: "sway", pose: "neck" },
           { name: "Inclinación de oreja al hombro", desc: "Acerca suavemente la oreja derecha al hombro derecho 2 segundos y cambia al lado izquierdo.", tip: "Seguridad: Deja ambos hombros relajados hacia abajo.", anim: "sway", pose: "neck" },
@@ -665,14 +670,19 @@
           { name: "Mirada diagonal abajo", desc: "Gira un poco la cabeza a la derecha y baja suavemente la mirada hacia el bolsillo; cambia de lado.", tip: "Estira los músculos laterales posteriores del cuello.", anim: "sway", pose: "neck" },
           { name: "Círculo unilateral de hombro", desc: "Dibuja círculos lentos hacia atrás solo con el hombro derecho y luego cambia al izquierdo.", tip: "Permite concentrarte en soltar cada lado por separado.", anim: "float", pose: "shoulders" },
           { name: "Asentir muy suave (Sí corto)", desc: "Haz un movimiento de asentir muy pequeño y lento con la cabeza, como diciendo sí.", tip: "Lubrica la unión entre cráneo y primera vértebra.", anim: "float", pose: "neck" },
-          { name: "Negar muy suave (No corto)", desc: "Mueve la cabeza de un lado a otro en un recorrido muy corto y rápido-suave como diciendo no.", tip: "Seguridad: Movimiento minúsculo y sin tensión.", anim: "sway", pose: "neck" }
+          { name: "Negar muy suave (No corto)", desc: "Mueve la cabeza de un lado a otro en un recorrido muy corto y rápido-suave como diciendo no.", tip: "Seguridad: Movimiento minúsculo y sin tensión.", anim: "sway", pose: "neck" },
+          { name: "Ocho con los hombros alternos", desc: "Mueve un hombro hacia atrás y luego el otro dibujando un ocho suave en el aire.", tip: "Desbloquea la parte superior de la espalda.", anim: "sway", pose: "shoulders" },
+          { name: "Rotación de cabeza con pausa de 2 segundos", desc: "Gira la cabeza hacia un lado, mantén 2 segundos respirando tranquilo y vuelve al centro.", tip: "Seguridad: No fuerces el giro si notas tirantez.", anim: "sway", pose: "neck" },
+          { name: "Elevación de hombros con giro de palmas", desc: "Al subir los hombros gira las palmas hacia afuera abriendo el pecho, y relaja al bajar.", tip: "Mejora la postura de hombros caídos.", anim: "float", pose: "shoulders" },
+          { name: "Dibujar círculo pequeño con la barbilla", desc: "Con la barbilla ligeramente recogida, dibuja un círculo minúsculo al frente.", tip: "Muy suave para aliviar rigidez matinal en el cuello.", anim: "pulse", pose: "neck" },
+          { name: "Descenso activo de hombros", desc: "Alarga el cuello mientras empujas suavemente las manos hacia el suelo durante 4 segundos.", tip: "Crea espacio entre orejas y hombros aliviando sobrecarga.", anim: "float", pose: "chairPush" }
         ]
       },
       {
         id: "brazos",
         name: "Brazos y Movilidad Superior",
         icon: "💪",
-        desc: "15 ejercicios para mover brazos y abrir el pecho",
+        desc: "20 ejercicios para mover brazos y abrir el pecho",
         exercises: [
           { name: "Elevación frontal de brazos", desc: "Sube ambos brazos al frente hasta la altura de los hombros y baja despacio.", tip: "Seguridad: Mantén la espalda apoyada para no arquear la zona lumbar.", anim: "float", pose: "armsUp" },
           { name: "Empuje suave al frente", desc: "Con las manos a la altura del pecho, empuja adelante soltando el aire y vuelve.", tip: "Movimiento fluido sin bloquear los codos.", anim: "pulse", pose: "armsFront" },
@@ -688,14 +698,19 @@
           { name: "Empuje en V hacia arriba", desc: "Desde los hombros, estira ambos brazos en diagonal formando una V amplia y baja despacio.", tip: "Seguridad: Mantén el cuello largo y relajado.", anim: "float", pose: "armsUp" },
           { name: "Brazos en candelabro (W a Y)", desc: "Dobla los codos a los lados en forma de W y sube las manos suavemente hacia arriba.", tip: "Fortalece la musculatura postural de la espalda alta.", anim: "float", pose: "armsWide" },
           { name: "Balanceo pendular de brazos", desc: "Deja caer ambos brazos relajados a los lados de la silla y balancéalos suavemente adelante y atrás.", tip: "Relaja profundamente la articulación del hombro.", anim: "sway", pose: "chairPush" },
-          { name: "Manos detrás de la nuca suave", desc: "Lleva las manos hacia las orejas o nuca abriendo los codos hacia afuera y vuelve a bajar.", tip: "Seguridad: No empujes la cabeza hacia adelante.", anim: "pulse", pose: "armsWide" }
+          { name: "Manos detrás de la nuca suave", desc: "Lleva las manos hacia las orejas o nuca abriendo los codos hacia afuera y vuelve a bajar.", tip: "Seguridad: No empujes la cabeza hacia adelante.", anim: "pulse", pose: "armsWide" },
+          { name: "Rotación externa de antebrazos", desc: "Con los codos pegados a la cintura y doblados a 90 grados, abre las manos hacia los lados y vuelve.", tip: "Fortalece el manguito rotador del hombro de forma muy segura.", anim: "pulse", pose: "armsWide" },
+          { name: "Aplauso suave arriba y abajo", desc: "Da una palmada suave frente al abdomen y otra a la altura de la frente al ritmo.", tip: "Seguridad: Sube solo hasta donde te resulte cómodo.", anim: "float", pose: "armsUp" },
+          { name: "Tijeras horizontales con brazos", desc: "Con los brazos estirados al frente a la altura del pecho, crúzalos alternando cuál pasa por arriba.", tip: "Activa pecho y hombros de forma ligera.", anim: "pulse", pose: "armsFront" },
+          { name: "Alcance al estante imaginario", desc: "Estira una mano hacia arriba como cogiendo algo de un estante alto y bájala despacio; alterna.", tip: "Movimiento funcional útil para el día a día.", anim: "float", pose: "armsUp" },
+          { name: "Remo bajo con manos en cintura", desc: "Desliza las manos desde las rodillas hacia las caderas llevando los codos bien atrás.", tip: "Abre el pecho y mejora la postura sentada.", anim: "pulse", pose: "biceps" }
         ]
       },
       {
         id: "manos",
         name: "Manos, Muñecas y Dedos",
         icon: "🖐️",
-        desc: "15 ejercicios para agilidad y alivio articular",
+        desc: "20 ejercicios para agilidad y alivio articular",
         exercises: [
           { name: "Abrir y cerrar puños", desc: "Cierra las manos formando un puño suave y ábrelas estirando bien todos los dedos.", tip: "Activa el retorno venoso de manos y antebrazos.", anim: "pulse", pose: "hands" },
           { name: "Pinza dedo a dedo", desc: "Toca la punta del pulgar con índice, corazón, anular y meñique en ambas manos.", tip: "Trabaja la precisión y coordinación fina.", anim: "pulse", pose: "hands" },
@@ -711,14 +726,19 @@
           { name: "Pulgar a la base del meñique", desc: "Lleva la punta del pulgar hasta tocar la base del dedo meñique y vuelve a abrir la mano.", tip: "Mantiene flexible la articulación del pulgar.", anim: "pulse", pose: "hands" },
           { name: "Masaje entre dedos", desc: "Entrelaza los dedos de ambas manos y aprieta suavemente durante 3 segundos antes de soltar.", tip: "Estimula la circulación y alivia manos frías.", anim: "pulse", pose: "prayer" },
           { name: "Toque rápido de yemas", desc: "Junta las yemas de todos los dedos de ambas manos formando una tienda y presiónalas suave.", tip: "Mejora la fuerza y sensibilidad de los dedos.", anim: "pulse", pose: "prayer" },
-          { name: "Sacudida suave de manos", desc: "Deja las muñecas muy sueltas y sacude suavemente las manos como quitando gotas de agua.", tip: "Relaja instantáneamente dedos y antebrazos.", anim: "cardio", pose: "hands" }
+          { name: "Sacudida suave de manos", desc: "Deja las muñecas muy sueltas y sacude suavemente las manos como quitando gotas de agua.", tip: "Relaja instantáneamente dedos y antebrazos.", anim: "cardio", pose: "hands" },
+          { name: "Ola de dedos", desc: "Cierra la mano empezando por el meñique, luego anular, corazón, índice y pulgar; ábrela al revés.", tip: "Mejora el control independiente de cada dedo.", anim: "pulse", pose: "hands" },
+          { name: "Chasquido o roce de dedos", desc: "Desliza la yema del pulgar sobre cada dedo como contando monedas.", tip: "Estimula la destreza manual fina.", anim: "pulse", pose: "hands" },
+          { name: "Apretón de pelota blanda imaginaria", desc: "Imagina una pelota de espuma en cada mano y apriétala 3 segundos antes de abrir del todo.", tip: "Mantiene la fuerza de agarre sin sobrecargar articulaciones.", anim: "pulse", pose: "hands" },
+          { name: "Estiramiento de muñeca en oración baja", desc: "Junta las palmas frente al pecho y bájalas despacio hacia la cintura sin separarlas.", tip: "Estira suavemente la cara interna de ambas muñecas.", anim: "float", pose: "prayer" },
+          { name: "Tecleo suave sobre los muslos", desc: "Da toques ligeros y rápidos con las yemas de los 10 dedos sobre tus muslos.", tip: "Activa la circulación y despierta la sensibilidad táctil.", anim: "cardio", pose: "hands" }
         ]
       },
       {
         id: "tronco",
         name: "Tronco y Espalda",
         icon: "🧍",
-        desc: "15 ejercicios para postura y estabilidad sentado",
+        desc: "20 ejercicios para postura y estabilidad sentado",
         exercises: [
           { name: "Giro suave de cintura", desc: "Cruza los brazos sobre el pecho y gira despacio hacia la derecha y hacia la izquierda.", tip: "Seguridad: Mantén ambas caderas apoyadas en el asiento.", anim: "sway", pose: "twist" },
           { name: "Inclinación lateral sentado", desc: "Deja caer la mano derecha hacia el suelo por el lado de la silla y vuelve al centro; cambia.", tip: "Seguridad: No inclines tanto como para perder estabilidad.", anim: "sway", pose: "sideBend" },
@@ -734,14 +754,19 @@
           { name: "Despegue suave del respaldo", desc: "Separa la espalda 3 centímetros del respaldo manteniendo la columna recta 4 segundos y vuelve a apoyar.", tip: "Fortalece los músculos profundos que sostienen la espalda.", anim: "float", pose: "core" },
           { name: "Balanceo lateral de peso en caderas", desc: "Carga un poco más el peso en el glúteo derecho y luego en el izquierdo suavemente.", tip: "Mejora la movilidad pélvica y el equilibrio sentado.", anim: "sway", pose: "core" },
           { name: "Extensión dorsal con manos en pecho", desc: "Cruza las manos sobre el esternón y eleva suavemente el pecho mirando un poco hacia arriba.", tip: "Compensa las horas sentado mirando hacia abajo.", anim: "float", pose: "prayer" },
-          { name: "Estiramiento lateral con mano en cintura", desc: "Pon una mano en la cintura y desliza la otra por el costado hacia abajo; alterna lados.", tip: "Mantiene flexible la cintura sin perder apoyo.", anim: "sway", pose: "sideBend" }
+          { name: "Estiramiento lateral con mano en cintura", desc: "Pon una mano en la cintura y desliza la otra por el costado hacia abajo; alterna lados.", tip: "Mantiene flexible la cintura sin perder apoyo.", anim: "sway", pose: "sideBend" },
+          { name: "Reloj pélvico sentado", desc: "Imagina un reloj en el asiento y mueve suavemente la pelvis hacia las 12, las 3, las 6 y las 9.", tip: "Desbloquea la articulación lumbosacra con suavidad.", anim: "sway", pose: "core" },
+          { name: "Giro mirando por encima del hombro", desc: "Sujeta el borde lateral de la silla con ambas manos y gira despacio el tronco para mirar atrás.", tip: "Seguridad: Gira solo hasta donde sea cómodo sin tirones.", anim: "sway", pose: "twist" },
+          { name: "Bisagra de cadera con manos en pecho", desc: "Cruza los brazos en el pecho, inclina el tronco recto 15 grados hacia adelante y vuelve.", tip: "Fortalece la espalda baja preparando el gesto de levantarse.", anim: "float", pose: "core" },
+          { name: "Alcance lateral a media altura", desc: "Estira el brazo derecho hacia la derecha como alcanzando un objeto y vuelve al centro; cambia.", tip: "Entrena el control del equilibrio lateral sentado.", anim: "sway", pose: "armsWide" },
+          { name: "Alineación postural con respiración", desc: "Apoya ambos pies firme, alarga la coronilla al techo y mantén la postura erguida 3 respiraciones.", tip: "Reeduca la postura natural sin rigidez.", anim: "float", pose: "core" }
         ]
       },
       {
         id: "piernas",
         name: "Piernas y Pies",
         icon: "🦵",
-        desc: "15 ejercicios para circulación y fuerza en piernas",
+        desc: "20 ejercicios para circulación y fuerza en piernas",
         exercises: [
           { name: "Marcha suave sentado", desc: "Levanta alternativamente la rodilla derecha y la izquierda como caminando sentado.", tip: "Apoya todo el pie en el suelo en cada paso.", anim: "float", pose: "march" },
           { name: "Extensión alterna de pierna", desc: "Estira la pierna derecha al frente 2 segundos, baja despacio y repite con la izquierda.", tip: "Fortalece los muslos para levantarse con más facilidad.", anim: "pulse", pose: "legExt" },
@@ -757,14 +782,19 @@
           { name: "Elevación alterna de talones", desc: "Sube el talón derecho mientras el izquierdo apoya, y cambia como pedaleando despacio.", tip: "Favorece la circulación continua en pantorrillas.", anim: "float", pose: "feet" },
           { name: "Círculos suaves con la rodilla", desc: "Levanta un poco el pie derecho y dibuja pequeños círculos en el aire con la rodilla; cambia.", tip: "Lubrica suavemente la articulación de la cadera.", anim: "sway", pose: "march" },
           { name: "Arrugar toalla imaginaria con dedos", desc: "Con los pies apoyados, encoge todos los dedos de los pies como agarrando el suelo y suelta.", tip: "Fortalece la planta del pie y mejora el equilibrio.", anim: "pulse", pose: "feet" },
-          { name: "Péndulo suave de pierna", desc: "Con el muslo apoyado en el borde de la silla, balancea suavemente la pierna adelante y atrás.", tip: "Relaja y lubrica la rodilla sin carga.", anim: "sway", pose: "legExt" }
+          { name: "Péndulo suave de pierna", desc: "Con el muslo apoyado en el borde de la silla, balancea suavemente la pierna adelante y atrás.", tip: "Relaja y lubrica la rodilla sin carga.", anim: "sway", pose: "legExt" },
+          { name: "Bicicleta suave sentado", desc: "Sujétate al asiento, eleva un poco un pie y haz el gesto de pedalear despacio; cambia de pierna.", tip: "Seguridad: Mantén la espalda bien apoyada en el respaldo.", anim: "float", pose: "legExt" },
+          { name: "Toque cruzado de pie al frente", desc: "Toca el suelo por delante del pie izquierdo con el talón derecho y vuelve; alterna lados.", tip: "Trabaja la movilidad interna de la cadera.", anim: "sway", pose: "march" },
+          { name: "Apertura de punta y talón (Camina pies)", desc: "Separa los pies abriendo primero las puntas y luego los talones hacia afuera, y vuelve al centro.", tip: "Fortalece tobillos y mejora la estabilidad al caminar.", anim: "pulse", pose: "feet" },
+          { name: "Flexión y extensión de dedos de pies", desc: "Con los talones apoyados, abre los dedos de los pies en abanico y luego dóblalos suave.", tip: "Activa la circulación distal hasta los dedos.", anim: "pulse", pose: "feet" },
+          { name: "Elevación de rodilla con pausa de 2 segundos", desc: "Sube una rodilla unos centímetros, mantén 2 segundos sin encorvarte y baja suave.", tip: "Fortalece el flexor de cadera para subir escalones con más seguridad.", anim: "float", pose: "march" }
         ]
       },
       {
         id: "cardio",
         name: "Cardio Suave (Quema Calorías)",
         icon: "🔥",
-        desc: "15 ejercicios rítmicos para activar el corazón sentado",
+        desc: "20 ejercicios rítmicos para activar el corazón sentado",
         exercises: [
           { name: "Marcha rápida con braceo", desc: "Mueve piernas y brazos a buen ritmo como caminando rápido sin levantarte de la silla.", tip: "Seguridad cardio: Mantén un ritmo donde puedas hablar sin ahogarte.", anim: "cardio", pose: "march" },
           { name: "Golpes alternos al frente", desc: "Lanza los puños hacia adelante alternando derecho e izquierdo con energía controlada.", tip: "Gira ligeramente los hombros con cada golpe.", anim: "cardio", pose: "armsFront" },
@@ -780,14 +810,19 @@
           { name: "Toques laterales de pie con brazos", desc: "Toca el suelo al lado derecho con el pie mientras abres brazos; cambia rápido al lado izquierdo.", tip: "Ritmo constante y respiración fluida.", anim: "cardio", pose: "armsWide" },
           { name: "Escalador sentado", desc: "Sube rodilla derecha y brazo izquierdo arriba a la vez, y cambia rápido como subiendo una escalera.", tip: "Excelente ejercicio cardiovascular seguro en silla.", anim: "cardio", pose: "armsUp" },
           { name: "Círculos rápidos de brazos al frente", desc: "Con los puños cerrados a la altura del pecho, gira los antebrazos rápido uno alrededor del otro.", tip: "Puedes acompañarlo con pasos rápidos en el sitio.", anim: "cardio", pose: "armsFront" },
-          { name: "Doble paso lateral sentado", desc: "Abre dos veces el pie derecho hacia el lado dando palmas y luego dos veces el pie izquierdo.", tip: "Divertido, rítmico y muy bueno para activar el corazón.", anim: "cardio", pose: "march" }
+          { name: "Doble paso lateral sentado", desc: "Abre dos veces el pie derecho hacia el lado dando palmas y luego dos veces el pie izquierdo.", tip: "Divertido, rítmico y muy bueno para activar el corazón.", anim: "cardio", pose: "march" },
+          { name: "Patada baja con apertura de brazos", desc: "Estira una pierna adelante mientras abres los brazos en cruz; alterna pierna al ritmo.", tip: "Quema calorías moviendo grandes grupos musculares a la vez.", anim: "cardio", pose: "armsWide" },
+          { name: "Sprint de pies en el sitio", desc: "Apoya las manos en la silla y mueve las puntas de los pies muy rápido en el suelo durante intervalos cómodos.", tip: "Activa piernas y corazón sin ningún impacto articular.", anim: "cardio", pose: "feet" },
+          { name: "Golpes al saco bajo y alto", desc: "Da dos golpes rápidos al frente a la altura del pecho y dos hacia arriba; repite al ritmo.", tip: "Mantiene alta la energía y la concentración.", anim: "cardio", pose: "armsUp" },
+          { name: "Baile twist sentado", desc: "Gira ambas rodillas hacia un lado y los brazos hacia el otro al ritmo como bailando twist.", tip: "Muy ameno y excelente para activar la cintura.", anim: "cardio", pose: "twist" },
+          { name: "Marcha con palmadas bajo muslo", desc: "Levanta alternativamente cada rodilla y da una palmada por debajo del muslo con ritmo alegre.", tip: "Seguridad: Mantén el pecho abierto sin redondear la espalda.", anim: "cardio", pose: "march" }
         ]
       },
       {
         id: "coordinacion",
         name: "Coordinación y Agilidad",
         icon: "🧠",
-        desc: "15 ejercicios para conectar mente y cuerpo",
+        desc: "20 ejercicios para conectar mente y cuerpo",
         exercises: [
           { name: "Mano a rodilla contraria", desc: "Toca la rodilla izquierda con la mano derecha, vuelve y toca la derecha con la izquierda.", tip: "Estimula la atención y la coordinación cruzada.", anim: "sway", pose: "twist" },
           { name: "Brazo y pierna contrarios", desc: "Sube el brazo derecho al frente mientras estiras la pierna izquierda; alterna.", tip: "Hazlo despacio buscando equilibrio y control.", anim: "pulse", pose: "legExt" },
@@ -803,14 +838,19 @@
           { name: "Un brazo sube y otro abre", desc: "Sube el brazo derecho al frente mientras abres el brazo izquierdo al lado; luego invierte.", tip: "Gran reto suave para la agilidad cerebral.", anim: "pulse", pose: "armsWide" },
           { name: "Talón contrario con mano", desc: "Sube un poco el pie izquierdo por delante y tócalo suave con la mano derecha; alterna.", tip: "Seguridad: Sube el pie hacia la mano sin doblar demasiado la espalda.", anim: "sway", pose: "march" },
           { name: "Secuencia de dedos 1-2-3-4", desc: "Cuenta del 1 al 4 tocando cada dedo con el pulgar hacia adelante y luego hacia atrás.", tip: "Mantiene la agilidad mental y manual.", anim: "pulse", pose: "hands" },
-          { name: "Palmada arriba y toque de rodillas", desc: "Da una palmada suave por encima de la cabeza y luego toca ambas rodillas al ritmo.", tip: "Coordina tren superior e inferior con alegría.", anim: "float", pose: "armsUp" }
+          { name: "Palmada arriba y toque de rodillas", desc: "Da una palmada suave por encima de la cabeza y luego toca ambas rodillas al ritmo.", tip: "Coordina tren superior e inferior con alegría.", anim: "float", pose: "armsUp" },
+          { name: "Dibujar letras en el aire (A-E-I-O-U)", desc: "Con el dedo índice derecho dibuja las vocales en grande en el aire; luego cambia a la izquierda.", tip: "Estimula memoria visual y movilidad de hombro.", anim: "sway", pose: "armsFront" },
+          { name: "Círculo con mano y golpe suave en muslo", desc: "Dibuja círculos en el aire con la mano derecha mientras das toques suaves en el muslo con la izquierda; cambia.", tip: "Excelente ejercicio de disociación cerebral.", anim: "pulse", pose: "hands" },
+          { name: "Pulgar arriba y meñique fuera", desc: "En una mano saca solo el pulgar y en la otra solo el meñique; invierte ambas manos a la vez.", tip: "Reto divertido de precisión neuromotora.", anim: "pulse", pose: "hands" },
+          { name: "Paso adelante y brazos atrás", desc: "Da un paso adelante con el pie derecho mientras llevas ambos brazos atrás; alterna pie.", tip: "Coordina movimientos opuestos de brazos y piernas.", anim: "sway", pose: "legExt" },
+          { name: "Secuencia de 4 puntos (Pecho-Hombros-Frente-Arriba)", desc: "Lleva las manos al pecho, luego a los hombros, luego al frente y arriba al ritmo.", tip: "Fácil de memorizar y muy entretenido.", anim: "float", pose: "armsUp" }
         ]
       },
       {
         id: "estiramientos",
         name: "Estiramientos y Alivio Lumbar",
         icon: "🌿",
-        desc: "15 estiramientos suaves para espalda y piernas",
+        desc: "20 estiramientos suaves para espalda y piernas",
         exercises: [
           { name: "Gato-Vaca sentado", desc: "Con manos en rodillas, saca pecho mirando al frente y luego redondea suavemente la espalda.", tip: "Alivia la rigidez de toda la columna.", anim: "sway", pose: "core" },
           { name: "Abrazo de rodilla al pecho", desc: "Sujeta la rodilla derecha con ambas manos y acércala suave al pecho 4 segundos; cambia.", tip: "Estira suavemente la zona lumbar y el glúteo.", anim: "float", pose: "march" },
@@ -826,14 +866,19 @@
           { name: "Estiramiento cruzado de hombro", desc: "Pasa el brazo derecho por delante del pecho y acércalo suave con la mano izquierda; cambia.", tip: "Relaja la parte externa del hombro.", anim: "pulse", pose: "armsFront" },
           { name: "Estiramiento de gemelo sentado", desc: "Estira una pierna apoyando el talón en el suelo y tira de los dedos del pie hacia ti 4 segundos.", tip: "Notarás un alivio suave en toda la pantorrilla.", anim: "pulse", pose: "feet" },
           { name: "Apertura de cadera en mariposa sentado", desc: "Junta las plantas de los pies en el suelo y deja caer suavemente las rodillas hacia afuera.", tip: "Estira la cara interna de los muslos con total seguridad.", anim: "pulse", pose: "march" },
-          { name: "Estiramiento diagonal arriba", desc: "Entrelaza las manos y estira suavemente hacia arriba y un poco a la derecha; luego a la izquierda.", tip: "Descomprime toda la columna vertebral.", anim: "sway", pose: "armsUp" }
+          { name: "Estiramiento diagonal arriba", desc: "Entrelaza las manos y estira suavemente hacia arriba y un poco a la derecha; luego a la izquierda.", tip: "Descomprime toda la columna vertebral.", anim: "sway", pose: "armsUp" },
+          { name: "Torsión suave con mano en respaldo", desc: "Gira despacio el tronco hacia la derecha apoyando la mano en el respaldo y respira 4 segundos; cambia.", tip: "Seguridad: Mantén ambas caderas firmes en el asiento.", anim: "sway", pose: "twist" },
+          { name: "Estiramiento de pectoral en marco imaginario", desc: "Dobla los codos a los lados en ángulo recto y llévalos suavemente hacia atrás abriendo el pecho.", tip: "Alivia la tensión de estar muchas horas sentado.", anim: "float", pose: "armsWide" },
+          { name: "Estiramiento de cuello mirando a la axila", desc: "Gira un poco la cabeza a un lado y baja suavemente la mirada hacia ese hombro 4 segundos; cambia.", tip: "Estira el músculo elevador de la escápula.", anim: "sway", pose: "neck" },
+          { name: "Inclinación lateral con ambas manos en nuca", desc: "Con los dedos rozando suavemente las sienes, inclina el tronco un poco a la derecha y luego a la izquierda.", tip: "Estira los costados sin forzar la zona lumbar.", anim: "sway", pose: "sideBend" },
+          { name: "Descarga lumbar apoyando antebrazos en muslos", desc: "Inclínate ligeramente adelante apoyando ambos antebrazos sobre tus muslos y deja que la espalda descanse.", tip: "Posición de descanso muy aliviadora para la espalda baja.", anim: "float", pose: "core" }
         ]
       },
       {
         id: "calma",
         name: "Respiración y Calma",
         icon: "🕊️",
-        desc: "15 ejercicios de relajación y vuelta a la calma",
+        desc: "20 ejercicios de relajación y vuelta a la calma",
         exercises: [
           { name: "Respiración abdominal profunda", desc: "Pon las manos en el abdomen, inspira inflando la tripa y suelta el aire muy despacio.", tip: "Activa la respuesta natural de relajación del cuerpo.", anim: "float", pose: "core" },
           { name: "Abrir brazos al inspirar", desc: "Sube los brazos por los lados tomando aire por la nariz y bájalos soltando por la boca.", tip: "Sincroniza cada movimiento con tu respiración.", anim: "float", pose: "armsWide" },
@@ -849,7 +894,12 @@
           { name: "Exhalación prolongada con labios suaves", desc: "Toma aire en 3 segundos por la nariz y suéltalo muy despacio en 6 segundos como soplando una vela.", tip: "Reduce el estrés y baja las pulsaciones rápidamente.", anim: "float", pose: "neck" },
           { name: "Automasaje circular en hombros", desc: "Con la mano derecha masajea suavemente el hombro izquierdo en círculos; luego cambia de lado.", tip: "Alivia puntos de carga en cuello y trapecio.", anim: "sway", pose: "shoulders" },
           { name: "Calor de manos sobre los ojos", desc: "Frota tus palmas unos segundos para darles calor y apóyalas suavemente sobre tus ojos cerrados.", tip: "Descansa la vista y relaja la mente al instante.", anim: "pulse", pose: "prayer" },
-          { name: "Quietud y sonrisa suave", desc: "Apoya cómodamente la espalda, esboza una ligera sonrisa y respira natural disfrutando el descanso.", tip: "Termina tu rutina con serenidad y energía renovada.", anim: "float", pose: "neck" }
+          { name: "Quietud y sonrisa suave", desc: "Apoya cómodamente la espalda, esboza una ligera sonrisa y respira natural disfrutando el descanso.", tip: "Termina tu rutina con serenidad y energía renovada.", anim: "float", pose: "neck" },
+          { name: "Respiración en tres tiempos (Abdomen-Costillas-Pecho)", desc: "Llena primero la tripa, luego las costillas y por último el pecho; vacía despacio de arriba abajo.", tip: "Aumenta la oxigenación de forma suave y natural.", anim: "float", pose: "core" },
+          { name: "Automasaje en la nuca con yemas", desc: "Coloca las yemas de los dedos detrás del cuello y haz pequeños círculos suaves de arriba abajo.", tip: "Alivia la fatiga mental y la rigidez cervical.", anim: "sway", pose: "neck" },
+          { name: "Abanico de aire fresco con manos", desc: "Mueve las manos despacio frente al pecho como abanicándote mientras respiras profundo.", tip: "Sensación refrescante y relajante tras el movimiento.", anim: "sway", pose: "hands" },
+          { name: "Soltar tensión en manos y pies", desc: "Aprieta suavemente puños y dedos de los pies 2 segundos al inspirar, y suéltalos por completo al exhalar.", tip: "Técnica de relajación progresiva muy efectiva.", anim: "pulse", pose: "hands" },
+          { name: "Visualización de lugar tranquilo", desc: "Con los ojos cerrados o mirada suave, imagina un paseo tranquilo junto al mar o en el campo mientras respiras lento.", tip: "Serena la mente y consolida los beneficios de la sesión.", anim: "float", pose: "neck" }
         ]
       }
     ];
@@ -1007,7 +1057,7 @@
         const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1d4ed8"/><text x="96" y="130" font-size="110" text-anchor="middle">🪑</text></svg>`;
         const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
         const manifest = {
-          name: "SillaActiva — Ejercicios en Silla",
+          name: "SillaActiva — 200 Ejercicios en Silla",
           short_name: "SillaActiva",
           start_url: location.href,
           display: "standalone",
@@ -1023,7 +1073,7 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE = 'sillaactiva-v6';
+            const CACHE = 'sillaactiva-v7';
             self.addEventListener('install', e => {
               e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
               self.skipWaiting();
@@ -1452,8 +1502,8 @@
       document.getElementById("catDetailIcon").textContent = cat.icon;
       document.getElementById("catDetailTitle").textContent = cat.name;
       document.getElementById("catDetailDesc").textContent = cat.desc;
-      document.getElementById("catDetailBadge").textContent = "15 ejercicios";
-      document.getElementById("btnStartWholeCatText").textContent = "Hacer los 15 ejercicios seguidos";
+      document.getElementById("catDetailBadge").textContent = `${cat.exercises.length} ejercicios`;
+      document.getElementById("btnStartWholeCatText").textContent = `Hacer los ${cat.exercises.length} ejercicios seguidos`;
       document.getElementById("btnStartWholeCat").onclick = () => startCategory(cat.id, false, 0);
 
       const listEl = document.getElementById("catExercisesList");
@@ -1984,18 +2034,15 @@
       canvas.height = 600;
       const ctx = canvas.getContext("2d");
 
-      // Fondo
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(0, 0, 900, 600);
 
-      // Marco doble
       ctx.strokeStyle = "#1d4ed8";
       ctx.lineWidth = 14;
       ctx.strokeRect(24, 24, 852, 552);
       ctx.lineWidth = 3;
       ctx.strokeRect(44, 44, 812, 512);
 
-      // Textos
       ctx.textAlign = "center";
       ctx.fillStyle = "#1d4ed8";
       ctx.font = "bold 28px system-ui, sans-serif";
@@ -2010,7 +2057,6 @@
       ctx.fillText(`Hoy se han completado ${lastCompleteStats.count} ejercicios en silla`, 450, 260);
       ctx.fillText(`Nivel ${lastCompleteStats.level} · ${dateLabel}`, 450, 302);
 
-      // Caja de métricas
       ctx.fillStyle = "#eff6ff";
       ctx.fillRect(130, 345, 640, 115);
       ctx.strokeStyle = "#93c5fd";
@@ -2080,7 +2126,7 @@
 
     function shareAppWhatsApp() {
       const url = window.location.href;
-      const text = encodeURIComponent(`🪑 Te comparto SillaActiva, una web gratuita con 150 ejercicios fáciles y guiados por voz para hacer 100% sentado en silla: ${url}`);
+      const text = encodeURIComponent(`🪑 Te comparto SillaActiva, una web gratuita con 200 ejercicios fáciles y guiados por voz para hacer 100% sentado en silla: ${url}`);
       window.open(`https://wa.me/?text=${text}`, "_blank");
     }
 
