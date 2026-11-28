@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="SillaActiva" />
   <title>SillaActiva — 150 Ejercicios Seguros y Fáciles en Silla</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -17,6 +21,7 @@
       --svg-primary: #1d4ed8;
       --svg-secondary: #0f172a;
       --svg-chair: #64748b;
+      --svg-arrow: #ea580c;
     }
 
     body.high-contrast {
@@ -30,6 +35,7 @@
       --svg-primary: #facc15;
       --svg-secondary: #ffffff;
       --svg-chair: #94a3b8;
+      --svg-arrow: #38bdf8;
     }
 
     body {
@@ -55,7 +61,7 @@
       border: 2px solid var(--border-color);
     }
 
-    select, input[type="search"] {
+    select, input[type="search"], input[type="time"] {
       background-color: var(--bg-card);
       color: var(--text-main);
     }
@@ -157,6 +163,25 @@
     </div>
   </div>
 
+  <!-- Modal de Recordatorio Diario -->
+  <div id="reminderModal" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="card-box max-w-md w-full rounded-3xl p-6 space-y-5 shadow-2xl">
+      <div class="text-center space-y-1">
+        <div class="text-4xl" aria-hidden="true">⏰</div>
+        <h2 id="reminderTitle" class="text-2xl font-extrabold">Recordatorio Diario</h2>
+        <p class="text-sm sm:text-base opacity-90">Elige a qué hora quieres que tu calendario te avise cada día:</p>
+      </div>
+      <div class="flex flex-col items-center gap-2">
+        <label for="reminderTimeInput" class="font-bold text-base">Hora del aviso:</label>
+        <input id="reminderTimeInput" type="time" value="10:30" class="px-4 py-3 rounded-2xl border-2 border-current text-2xl font-extrabold text-center" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeReminderModal()" class="btn-secondary rounded-2xl py-3 text-base">Cancelar</button>
+        <button onclick="confirmCalendarReminder()" class="btn-primary rounded-2xl py-3 text-base">📅 Guardar aviso</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Barra superior de accesibilidad -->
   <header class="sticky top-0 z-40 card-box border-t-0 border-x-0 px-3 py-2.5 shadow-sm">
     <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
@@ -207,11 +232,15 @@
         </div>
 
         <div class="pt-2 flex flex-wrap justify-center gap-2.5">
-          <button onclick="shareAppWhatsApp()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm sm:text-base shadow">
+          <button id="btnInstallApp" onclick="installPWA()" class="hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm sm:text-base shadow">
             <span aria-hidden="true">📲</span>
+            <span>Instalar en el móvil</span>
+          </button>
+          <button onclick="shareAppWhatsApp()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-sm sm:text-base shadow">
+            <span aria-hidden="true">💬</span>
             <span>Compartir por WhatsApp</span>
           </button>
-          <button onclick="downloadCalendarReminder()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-current font-extrabold text-sm sm:text-base">
+          <button onclick="openReminderModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-current font-extrabold text-sm sm:text-base">
             <span aria-hidden="true">⏰</span>
             <span>Recordatorio diario</span>
           </button>
@@ -401,9 +430,14 @@
           <div id="svgContainer" role="img" aria-label="Ilustración de postura en silla" class="w-48 h-48 sm:w-56 sm:h-56 rounded-3xl border-2 border-current flex items-center justify-center p-3"></div>
         </div>
 
-        <!-- Temporizador gigante -->
+        <!-- Temporizador gigante + botón +15s -->
         <div class="text-center space-y-2">
-          <div id="timerDisplay" class="text-5xl sm:text-6xl font-black tracking-tight">00:30</div>
+          <div class="flex items-center justify-center gap-3">
+            <div id="timerDisplay" class="text-5xl sm:text-6xl font-black tracking-tight">00:30</div>
+            <button onclick="addExtraTime(15)" title="Añadir 15 segundos más" class="px-3 py-2 rounded-2xl border-2 border-current font-extrabold text-sm sm:text-base">
+              +15s
+            </button>
+          </div>
           <div class="w-full h-5 rounded-full border-2 border-current overflow-hidden p-0.5">
             <div id="progressBar" class="h-full rounded-full transition-all duration-300" style="width: 100%; background-color: var(--accent);"></div>
           </div>
@@ -438,7 +472,7 @@
         <div id="planCompleteNotice" class="hidden p-4 rounded-2xl border-2 border-green-600 font-bold text-green-800 bg-green-100"></div>
 
         <button onclick="shareAchievementWhatsApp()" class="w-full rounded-3xl p-5 text-xl sm:text-2xl font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg flex items-center justify-center gap-3">
-          <span aria-hidden="true">📲</span>
+          <span aria-hidden="true">💬</span>
           <span>Compartir mi logro por WhatsApp</span>
         </button>
 
@@ -783,7 +817,69 @@
     let wakeLockSentinel = null;
     let lastSpokenText = "";
     let lastCompleteStats = { count: 10, level: "Suave", mins: 5 };
-    let currentDetailView = null; // { type: "category", catId } | { type: "favorites" }
+    let currentDetailView = null;
+    let deferredInstallPrompt = null;
+    let halfwayAnnounced = false;
+
+    // Registro PWA (Manifiesto + Service Worker offline en un solo archivo)
+    (function setupPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1d4ed8"/><text x="96" y="130" font-size="110" text-anchor="middle">🪑</text></svg>`;
+        const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(iconSvg);
+        const manifest = {
+          name: "SillaActiva — Ejercicios en Silla",
+          short_name: "SillaActiva",
+          start_url: location.href,
+          display: "standalone",
+          background_color: "#f8fafc",
+          theme_color: "#1d4ed8",
+          icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(link);
+
+        if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+          const swCode = `
+            const CACHE = 'sillaactiva-v2';
+            self.addEventListener('install', e => {
+              e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
+              self.skipWaiting();
+            });
+            self.addEventListener('fetch', e => {
+              e.respondWith(
+                fetch(e.request).then(res => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (e) {}
+    })();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("btnInstallApp");
+      if (btn) btn.classList.remove("hidden");
+    });
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("btnInstallApp").classList.add("hidden");
+      }
+      deferredInstallPrompt = null;
+    }
 
     // Inicialización y carga de preferencias
     window.addEventListener("DOMContentLoaded", () => {
@@ -861,7 +957,6 @@
       localStorage.setItem("sillaActiva_favorites", JSON.stringify(favs));
       updateFavoritesUI();
 
-      // Refrescar vista activa si corresponde
       if (!document.getElementById("categoryScreen").classList.contains("hidden") && currentDetailView) {
         if (currentDetailView.type === "category") openCategoryDetail(currentDetailView.catId, false);
         else if (currentDetailView.type === "favorites") openFavoritesScreen(false);
@@ -1347,43 +1442,72 @@
       toggleFavorite(ex.catId, ex.exIdx);
     }
 
+    // Ilustraciones SVG mejoradas con 14 poses y flechas de dirección
     function buildChairSVG(pose, anim) {
+      let headX = 100, headY = 42, torsoTopX = 100, torsoTopY = 62;
       let limbs = "";
+      let arrow = "";
+
       if (pose === "armsUp") {
-        limbs = `<path d="M100 72 L72 32 M100 72 L128 32" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        limbs = `<path d="M100 72 L70 30 M100 72 L130 30" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M60 44 L60 22 M54 28 L60 22 L66 28" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else if (pose === "armsWide") {
-        limbs = `<path d="M100 72 L52 68 M100 72 L148 68" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        limbs = `<path d="M100 72 L48 66 M100 72 L152 66" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M46 54 L66 54 M154 54 L134 54" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
       } else if (pose === "armsFront") {
-        limbs = `<path d="M100 72 L145 72 M100 78 L142 82" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        limbs = `<path d="M100 72 L148 70 M100 80 L145 80" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M142 58 L164 58 M158 52 L164 58 L158 64" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else if (pose === "biceps") {
-        limbs = `<path d="M100 72 L122 86 L118 58" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        limbs = `<path d="M100 72 L122 86 L116 56" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow = `<path d="M132 76 Q136 60 124 52" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
       } else if (pose === "chairPush") {
-        limbs = `<path d="M100 72 L86 122 M100 72 L116 122" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        limbs = `<path d="M100 72 L84 122 M100 72 L116 122" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M126 92 L126 114 M120 108 L126 114 L132 108" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else if (pose === "prayer" || pose === "hands") {
-        limbs = `<path d="M100 72 L126 78 L126 62" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        limbs = `<path d="M100 72 L128 78 L128 60" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow = `<circle cx="136" cy="54" r="7" fill="none" stroke="var(--svg-arrow)" stroke-width="3.5" stroke-dasharray="6 4"/>`;
       } else if (pose === "sideBend") {
-        limbs = `<path d="M100 72 L118 35 M100 76 L85 112" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        headX = 110; headY = 44; torsoTopX = 106;
+        limbs = `<path d="M106 72 L124 34 M104 78 L84 114" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M84 36 Q102 26 118 32" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (pose === "neck") {
+        headX = 107; headY = 44;
+        limbs = `<path d="M100 72 L120 98" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
+        arrow = `<path d="M84 26 Q100 18 116 26" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (pose === "shoulders") {
+        limbs = `<path d="M100 66 L124 58 L122 86" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow = `<path d="M122 46 A 10 10 0 1 1 132 56" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (pose === "twist") {
+        limbs = `<path d="M100 72 L132 76 L112 86" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow = `<path d="M82 78 Q108 90 134 78" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
+      } else if (pose === "core") {
+        limbs = `<path d="M100 72 L116 92 L128 106" fill="none" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow = `<path d="M118 86 L106 86 M112 81 L106 86 L112 91" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else {
         limbs = `<path d="M100 72 L124 94" stroke="var(--svg-primary)" stroke-width="10" stroke-linecap="round"/>`;
       }
 
       let legs = `<path d="M100 112 L134 112 L134 155" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
       if (pose === "legExt") {
-        legs = `<path d="M100 112 L156 112 M100 115 L130 115 L130 155" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        legs = `<path d="M100 112 L160 112 M100 116 L130 116 L130 155" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow += `<path d="M158 134 L164 118" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
       } else if (pose === "march") {
-        legs = `<path d="M100 112 L128 94 L132 135 M100 115 L134 115 L134 155" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        legs = `<path d="M100 112 L128 92 L132 134 M100 116 L134 116 L134 155" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow += `<path d="M144 106 L144 86 M138 92 L144 86 L150 92" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
       } else if (pose === "feet") {
-        legs = `<path d="M100 112 L134 112 L134 148 L152 142" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        legs = `<path d="M100 112 L134 112 L134 148 L154 140" fill="none" stroke="var(--svg-secondary)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`;
+        arrow += `<path d="M154 156 L154 144" fill="none" stroke="var(--svg-arrow)" stroke-width="4" stroke-linecap="round"/>`;
       }
 
       return `
         <svg viewBox="0 0 200 180" class="w-full h-full" aria-hidden="true">
           <path d="M68 62 L68 124 L136 124 M76 124 L76 164 M128 124 L128 164" fill="none" stroke="var(--svg-chair)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
           <g class="anim-${anim}">
-            <circle cx="100" cy="44" r="15" fill="var(--svg-primary)"/>
-            <path d="M100 62 L100 112" stroke="var(--svg-primary)" stroke-width="12" stroke-linecap="round"/>
+            <circle cx="${headX}" cy="${headY}" r="15" fill="var(--svg-primary)"/>
+            <path d="M${torsoTopX} ${torsoTopY} L100 112" stroke="var(--svg-primary)" stroke-width="12" stroke-linecap="round"/>
             ${limbs}
             ${legs}
+            ${arrow}
           </g>
         </svg>
       `;
@@ -1393,6 +1517,7 @@
       clearInterval(timerInterval);
       const cfg = INTENSITY_CONFIG[currentIntensity];
       const ex = activeQueue[currentIndex];
+      halfwayAnnounced = false;
 
       document.getElementById("stepIndicator").textContent = `Ejercicio ${currentIndex + 1} de ${activeQueue.length}`;
       document.getElementById("btnPause").textContent = "⏸️ Pausar";
@@ -1429,10 +1554,23 @@
       timerInterval = setInterval(tickTimer, 1000);
     }
 
+    function addExtraTime(seconds) {
+      timeLeft += seconds;
+      totalPhaseTime += seconds;
+      updateTimerDisplay();
+      playTone(580, 0.12);
+    }
+
     function tickTimer() {
       if (isPaused) return;
       if (!isRestPhase) sessionSecondsWorked++;
       timeLeft--;
+
+      const halfPoint = Math.floor(totalPhaseTime / 2);
+      if (!isRestPhase && !halfwayAnnounced && timeLeft === halfPoint && totalPhaseTime >= 20) {
+        halfwayAnnounced = true;
+        speak("Mitad del tiempo, muy bien");
+      }
 
       if (timeLeft === 5 && !isRestPhase) {
         speak("Cinco segundos");
@@ -1557,7 +1695,24 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function downloadCalendarReminder() {
+    function openReminderModal() {
+      document.getElementById("reminderModal").classList.remove("hidden");
+    }
+
+    function closeReminderModal() {
+      document.getElementById("reminderModal").classList.add("hidden");
+    }
+
+    function confirmCalendarReminder() {
+      const timeVal = document.getElementById("reminderTimeInput").value || "10:30";
+      const [hh, mm] = timeVal.split(":");
+      const startHour = String(hh).padStart(2, "0");
+      const startMin = String(mm).padStart(2, "0");
+      const endMinNum = (parseInt(startMin, 10) + 15) % 60;
+      const endHourNum = (parseInt(startHour, 10) + Math.floor((parseInt(startMin, 10) + 15) / 60)) % 24;
+      const endHour = String(endHourNum).padStart(2, "0");
+      const endMin = String(endMinNum).padStart(2, "0");
+
       const url = window.location.href;
       const now = new Date();
       const pad = n => String(n).padStart(2, "0");
@@ -1569,8 +1724,8 @@
         "BEGIN:VEVENT",
         `UID:sillaactiva-${Date.now()}@local`,
         `DTSTAMP:${dateStr}T090000`,
-        `DTSTART:${dateStr}T103000`,
-        `DTEND:${dateStr}T104500`,
+        `DTSTART:${dateStr}T${startHour}${startMin}00`,
+        `DTEND:${dateStr}T${endHour}${endMin}00`,
         "RRULE:FREQ=DAILY",
         "SUMMARY:🪑 Ejercicios suaves en silla (SillaActiva)",
         `DESCRIPTION:Dedica 5-10 minutos a tus ejercicios en silla: ${url}`,
@@ -1584,6 +1739,7 @@
       link.download = "recordatorio-silla-activa.ics";
       link.click();
       URL.revokeObjectURL(link.href);
+      closeReminderModal();
     }
 
     function shareAppWhatsApp() {
@@ -1628,9 +1784,8 @@
 
       const uniqueDates = new Set(history.map(h => h.date));
 
-      // Calcular progreso semanal (Lunes a Domingo de la semana actual)
       const now = new Date();
-      const dayOfWeek = now.getDay(); // 0 = Domingo, 1 = Lunes...
+      const dayOfWeek = now.getDay();
       const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
       const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMonday);
       let weekDaysDone = 0;
@@ -1644,7 +1799,6 @@
         weekDaysDone >= weeklyGoal ? `🏆 ¡${weekDaysDone} de ${weeklyGoal} días cumplidos!` : `${weekDaysDone} / ${weeklyGoal} días`;
       document.getElementById("weeklyGoalBar").style.width = weeklyPct + "%";
 
-      // Racha de días consecutivos
       let streak = 0;
       const checkDate = new Date();
 
