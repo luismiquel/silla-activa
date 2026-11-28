@@ -322,6 +322,51 @@
             </button>
           </div>
         </div>
+
+        <!-- Rutinas por Objetivo / Molestia -->
+        <div class="card-box rounded-3xl p-4 sm:p-5 space-y-3">
+          <div class="text-center space-y-1">
+            <h2 class="text-lg sm:text-xl font-extrabold">🎯 ¿Qué quieres cuidar hoy? (Rutinas por objetivo)</h2>
+            <p class="text-xs sm:text-sm opacity-85">Sesiones específicas adaptadas a cómo te sientes hoy</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="startGoalRoutine('adelgazar')" class="btn-secondary rounded-2xl p-3.5 text-left flex items-center gap-3 hover:shadow-md transition sm:col-span-2" style="border-width: 3px;">
+              <span class="text-3xl" aria-hidden="true">🔥</span>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg">Perder peso y activar metabolismo (8 ejercicios)</div>
+                <div class="text-xs sm:text-sm opacity-80 font-normal">Combinación de cardio rítmico y fuerza muscular sentado para quemar calorías sin impacto</div>
+              </div>
+            </button>
+            <button onclick="startGoalRoutine('cuello')" class="btn-secondary rounded-2xl p-3.5 text-left flex items-center gap-3 hover:shadow-md transition">
+              <span class="text-3xl" aria-hidden="true">🦴</span>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg">Cuello y hombros cargados</div>
+                <div class="text-xs sm:text-sm opacity-80 font-normal">6 ejercicios suaves para soltar tensión cervical</div>
+              </div>
+            </button>
+            <button onclick="startGoalRoutine('circulacion')" class="btn-secondary rounded-2xl p-3.5 text-left flex items-center gap-3 hover:shadow-md transition">
+              <span class="text-3xl" aria-hidden="true">🦵</span>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg">Piernas cansadas y circulación</div>
+                <div class="text-xs sm:text-sm opacity-80 font-normal">6 ejercicios de tobillos, gemelos y muslos</div>
+              </div>
+            </button>
+            <button onclick="startGoalRoutine('lumbar')" class="btn-secondary rounded-2xl p-3.5 text-left flex items-center gap-3 hover:shadow-md transition">
+              <span class="text-3xl" aria-hidden="true">🪑</span>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg">Alivio lumbar y espalda</div>
+                <div class="text-xs sm:text-sm opacity-80 font-normal">6 movimientos pélvicos y estiramientos seguros</div>
+              </div>
+            </button>
+            <button onclick="startGoalRoutine('mente')" class="btn-secondary rounded-2xl p-3.5 text-left flex items-center gap-3 hover:shadow-md transition">
+              <span class="text-3xl" aria-hidden="true">🧠</span>
+              <div>
+                <div class="font-extrabold text-base sm:text-lg">Memoria y coordinación</div>
+                <div class="text-xs sm:text-sm opacity-80 font-normal">6 ejercicios cruzados para mente y agilidad</div>
+              </div>
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Planes guiados de 7 días -->
@@ -330,8 +375,8 @@
           <h2 class="text-xl font-extrabold">📅 Planes Guiados de 7 Días</h2>
           <select id="planSelector" onchange="renderPlanCard()" aria-label="Seleccionar plan de 7 días" class="px-3 py-2 rounded-xl border-2 border-current font-bold text-base">
             <option value="movilidad">Plan 1: Movilidad General</option>
-            <option value="fuerza">Plan 2: Fuerza y Tono en Silla</option>
-            <option value="cardio">Plan 3: Quema Calorías en Silla</option>
+            <option value="cardio">Plan 2: Perder Peso y Quema Calorías</option>
+            <option value="fuerza">Plan 3: Fuerza y Tono en Silla</option>
             <option value="lumbar">Plan 4: Alivio Espalda y Calma</option>
           </select>
         </div>
@@ -348,7 +393,7 @@
             id="exerciseSearchInput"
             type="search"
             oninput="handleSearchInput()"
-            placeholder="Escribe: rodilla, cuello, respirar, fuerza, tobillo..."
+            placeholder="Escribe: calorias, rodilla, cuello, respirar, fuerza..."
             class="w-full px-4 py-3 rounded-2xl border-2 border-current text-base sm:text-lg font-semibold"
           />
           <button id="btnClearSearch" onclick="clearSearch()" class="hidden px-4 py-3 rounded-2xl border-2 border-current font-extrabold">
@@ -426,11 +471,16 @@
     <!-- PANTALLA DE EJERCICIO ACTIVO -->
     <section id="workoutScreen" class="hidden space-y-5" aria-live="polite">
       <div class="card-box rounded-3xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2 text-base font-bold">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-base font-bold">
           <span id="stepIndicator" class="px-3 py-1 rounded-full border border-current">Ejercicio 1 de 10</span>
-          <button id="btnWorkoutFav" onclick="toggleCurrentWorkoutFavorite()" class="px-3 py-1 rounded-full border-2 border-current font-extrabold text-sm sm:text-base">
-            🤍 Favorito
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="btnWorkoutFav" onclick="toggleCurrentWorkoutFavorite()" class="px-3 py-1 rounded-full border-2 border-current font-extrabold text-sm sm:text-base">
+              🤍 Favorito
+            </button>
+            <button id="btnSwapExercise" onclick="swapCurrentExercise()" title="Cambiar este ejercicio por otro distinto de la misma zona" class="px-3 py-1 rounded-full border-2 border-current font-extrabold text-sm sm:text-base">
+              🔄 Cambiar
+            </button>
+          </div>
           <span id="intensityBadge" class="px-3 py-1 rounded-full border border-current">Nivel: Suave</span>
         </div>
 
@@ -781,6 +831,52 @@
       ]
     };
 
+    // Rutinas específicas por objetivo / molestia
+    const GOAL_ROUTINES = {
+      adelgazar: [
+        { catId: "cardio", exIdx: 0 },   // Marcha rápida con braceo
+        { catId: "cardio", exIdx: 1 },   // Golpes alternos al frente
+        { catId: "fuerza", exIdx: 3 },   // Extensión de pierna con pausa
+        { catId: "cardio", exIdx: 2 },   // Tijeras sentado
+        { catId: "cardio", exIdx: 4 },   // Remo rápido en silla
+        { catId: "cardio", exIdx: 10 },  // Boxeo cruzado al frente
+        { catId: "cardio", exIdx: 12 },  // Escalador sentado
+        { catId: "calma", exIdx: 1 }     // Abrir brazos al inspirar (vuelta a la calma)
+      ],
+      cuello: [
+        { catId: "cuello", exIdx: 0 },  // Giro suave de cuello
+        { catId: "cuello", exIdx: 2 },  // Círculos de hombros atrás
+        { catId: "cuello", exIdx: 3 },  // Encogimiento y suelta
+        { catId: "cuello", exIdx: 10 }, // Deslizamiento de omóplatos atrás
+        { catId: "estiramientos", exIdx: 8 }, // Estiramiento lateral de cuello
+        { catId: "calma", exIdx: 12 }   // Automasaje circular en hombros
+      ],
+      circulacion: [
+        { catId: "piernas", exIdx: 2 }, // Elevación de talones
+        { catId: "piernas", exIdx: 3 }, // Puntas de pies arriba
+        { catId: "piernas", exIdx: 6 }, // Balanceo punta-talón
+        { catId: "piernas", exIdx: 5 }, // Círculos de tobillo
+        { catId: "piernas", exIdx: 1 }, // Extensión alterna de pierna
+        { catId: "estiramientos", exIdx: 12 } // Estiramiento de gemelo sentado
+      ],
+      lumbar: [
+        { catId: "tronco", exIdx: 8 },  // Basculación pélvica sentado
+        { catId: "estiramientos", exIdx: 0 }, // Gato-Vaca sentado
+        { catId: "tronco", exIdx: 0 },  // Giro suave de cintura
+        { catId: "estiramientos", exIdx: 1 }, // Abrazo de rodilla al pecho
+        { catId: "estiramientos", exIdx: 3 }, // Estiramiento lateral largo
+        { catId: "calma", exIdx: 0 }    // Respiración abdominal profunda
+      ],
+      mente: [
+        { catId: "coordinacion", exIdx: 0 },  // Mano a rodilla contraria
+        { catId: "coordinacion", exIdx: 1 },  // Brazo y pierna contrarios
+        { catId: "coordinacion", exIdx: 5 },  // Palma abierta y puño alternos
+        { catId: "coordinacion", exIdx: 11 }, // Un brazo sube y otro abre
+        { catId: "coordinacion", exIdx: 13 }, // Secuencia de dedos 1-2-3-4
+        { catId: "coordinacion", exIdx: 14 }  // Palmada arriba y toque de rodillas
+      ]
+    };
+
     const PLANS = {
       movilidad: {
         title: "Plan 7 Días: Movilidad General",
@@ -807,7 +903,7 @@
         ]
       },
       cardio: {
-        title: "Plan 7 Días: Quema Calorías en Silla",
+        title: "Plan 7 Días: Perder Peso y Quema Calorías",
         days: [
           { day: 1, title: "Primer contacto cardio", catId: "cardio" },
           { day: 2, title: "Piernas y circulación", catId: "piernas" },
@@ -875,7 +971,7 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE = 'sillaactiva-v3';
+            const CACHE = 'sillaactiva-v5';
             self.addEventListener('install', e => {
               e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
               self.skipWaiting();
@@ -1237,7 +1333,7 @@
 
       resultsBox.classList.remove("hidden");
       if (matches.length === 0) {
-        resultsBox.innerHTML = `<p class="text-sm sm:text-base opacity-80 p-2">No hay ejercicios con esa palabra. Prueba con: <em>rodilla, cuello, manos, respirar, fuerza</em>.</p>`;
+        resultsBox.innerHTML = `<p class="text-sm sm:text-base opacity-80 p-2">No hay ejercicios con esa palabra. Prueba con: <em>calorias, rodilla, cuello, manos, respirar, fuerza</em>.</p>`;
         return;
       }
 
@@ -1427,6 +1523,16 @@
       beginWorkout(0);
     }
 
+    function startGoalRoutine(goalKey) {
+      activePlanContext = null;
+      const items = GOAL_ROUTINES[goalKey] || [];
+      activeQueue = items.map(item => {
+        const cat = CATEGORIES.find(c => c.id === item.catId);
+        return { ...cat.exercises[item.exIdx], categoryName: cat.name, catId: item.catId, exIdx: item.exIdx };
+      });
+      beginWorkout(0);
+    }
+
     function startCategory(catId, keepPlan = false, startIndex = 0) {
       if (!keepPlan) activePlanContext = null;
       const cat = CATEGORIES.find(c => c.id === catId);
@@ -1473,6 +1579,40 @@
       const ex = activeQueue[currentIndex];
       if (!ex || typeof ex.catId === "undefined") return;
       toggleFavorite(ex.catId, ex.exIdx);
+    }
+
+    // Sustituir el ejercicio actual por otro distinto de la misma categoría
+    function swapCurrentExercise() {
+      const currentEx = activeQueue[currentIndex];
+      if (!currentEx || !currentEx.catId) return;
+      const cat = CATEGORIES.find(c => c.id === currentEx.catId);
+      if (!cat || cat.exercises.length <= 1) return;
+
+      const usedIndices = new Set(
+        activeQueue
+          .filter(item => item.catId === currentEx.catId)
+          .map(item => item.exIdx)
+      );
+
+      let candidates = cat.exercises
+        .map((_, idx) => idx)
+        .filter(idx => !usedIndices.has(idx));
+
+      if (candidates.length === 0) {
+        candidates = cat.exercises
+          .map((_, idx) => idx)
+          .filter(idx => idx !== currentEx.exIdx);
+      }
+
+      const newIdx = candidates[Math.floor(Math.random() * candidates.length)];
+      activeQueue[currentIndex] = {
+        ...cat.exercises[newIdx],
+        categoryName: cat.name,
+        catId: cat.id,
+        exIdx: newIdx
+      };
+      isRestPhase = false;
+      loadCurrentStep();
     }
 
     function buildChairSVG(pose, anim) {
