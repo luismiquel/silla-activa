@@ -109,21 +109,28 @@
       50% { transform: translateY(-4px) scale(1.03); }
     }
 
+    @keyframes breathCircle {
+      0%, 100% { transform: scale(0.88); opacity: 0.85; }
+      45% { transform: scale(1.08); opacity: 1; }
+    }
+
     .anim-float { animation: floatSlow 2.8s ease-in-out infinite; transform-origin: center; }
     .anim-pulse { animation: pulseMove 2.4s ease-in-out infinite; transform-origin: center; }
     .anim-sway { animation: swaySlow 3s ease-in-out infinite; transform-origin: center bottom; }
     .anim-cardio { animation: fastPulse 1.2s ease-in-out infinite; transform-origin: center; }
+    .anim-breath { animation: breathCircle 8s ease-in-out infinite; }
 
     body.reduce-motion .anim-float,
     body.reduce-motion .anim-pulse,
     body.reduce-motion .anim-sway,
-    body.reduce-motion .anim-cardio {
+    body.reduce-motion .anim-cardio,
+    body.reduce-motion .anim-breath {
       animation: none !important;
       transform: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .anim-float, .anim-pulse, .anim-sway, .anim-cardio {
+      .anim-float, .anim-pulse, .anim-sway, .anim-cardio, .anim-breath {
         animation: none !important;
       }
     }
@@ -170,6 +177,36 @@
     </div>
   </div>
 
+  <!-- Modal de Guía Rápida e Instalación en Móvil -->
+  <div id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
+    <div class="card-box max-w-lg w-full rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
+      <div class="text-center">
+        <div class="text-5xl mb-2" aria-hidden="true">📱</div>
+        <h2 id="helpTitle" class="text-2xl sm:text-3xl font-extrabold">Cómo usar e instalar la App</h2>
+        <p class="mt-1 opacity-90 text-sm sm:text-base">Pon SillaActiva en la pantalla de tu móvil para entrar en un toque:</p>
+      </div>
+
+      <div class="space-y-3 text-sm sm:text-base">
+        <div class="p-3.5 rounded-2xl border-2 border-current/25 space-y-1">
+          <p class="font-extrabold text-base">🤖 En móviles Android (Chrome):</p>
+          <p>Pulsa los <strong>3 puntitos (⋮)</strong> arriba a la derecha y elige <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl border-2 border-current/25 space-y-1">
+          <p class="font-extrabold text-base">🍎 En iPhone o iPad (Safari):</p>
+          <p>Pulsa el botón <strong>Compartir (cuadrado con flecha hacia arriba)</strong> abajo y elige <strong>"Añadir a pantalla de inicio"</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-2xl border-2 border-current/25 space-y-1">
+          <p class="font-extrabold text-base">🔊 Si no escuchas la voz guía:</p>
+          <p>Sube el volumen multimedia de tu móvil y asegúrate de que el botón superior indique <strong>"🔊 Voz: Normal"</strong> o <strong>"🐢 Voz: Lenta"</strong>.</p>
+        </div>
+      </div>
+
+      <button onclick="closeHelpModal()" class="btn-primary w-full rounded-2xl text-xl shadow-lg">
+        Entendido, volver
+      </button>
+    </div>
+  </div>
+
   <!-- Modal de Recordatorio Diario -->
   <div id="reminderModal" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" class="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 hidden">
     <div class="card-box max-w-md w-full rounded-3xl p-6 space-y-5 shadow-2xl">
@@ -208,6 +245,9 @@
         </button>
         <button id="btnVoice" onclick="cycleVoiceMode()" class="px-2.5 py-2 rounded-xl border-2 border-current font-bold text-xs sm:text-sm">
           🔊 Voz: Normal
+        </button>
+        <button onclick="openHelpModal()" class="px-2.5 py-2 rounded-xl border-2 border-current font-bold text-xs sm:text-sm" title="Cómo instalar y usar">
+          ❓ Guía
         </button>
         <button onclick="openSafetyModal()" class="px-2.5 py-2 rounded-xl border-2 border-current font-bold text-xs sm:text-sm" title="Ver aviso médico y seguridad">
           ⚕️ Aviso
@@ -488,6 +528,12 @@
           💪 ¡EN MARCHA!
         </div>
 
+        <!-- Guía visual rítmica de respiración (visible en descansos o calma) -->
+        <div id="breathGuideBox" class="hidden p-3 rounded-2xl border-2 border-emerald-600/50 bg-emerald-600/10 flex items-center justify-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-emerald-600 text-white flex items-center justify-center font-black anim-breath" aria-hidden="true">🌬️</div>
+          <span id="breathGuideText" class="font-extrabold text-base sm:text-lg">Inspira despacio por la nariz (4s)...</span>
+        </div>
+
         <!-- Banner de Pausa Segura -->
         <div id="pauseSafetyBanner" class="hidden p-4 rounded-2xl border-2 border-amber-500 bg-amber-500/15 text-center space-y-2">
           <p class="font-extrabold text-base sm:text-lg">⏸️ Rutina en pausa — Tómate tu tiempo</p>
@@ -553,10 +599,17 @@
           <p id="effortFeedbackMsg" class="hidden text-sm sm:text-base font-bold pt-1"></p>
         </div>
 
-        <button onclick="shareAchievementWhatsApp()" class="w-full rounded-3xl p-5 text-xl sm:text-2xl font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white shadow-lg flex items-center justify-center gap-3">
-          <span aria-hidden="true">💬</span>
-          <span>Compartir mi logro por WhatsApp</span>
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button onclick="downloadDiplomaImage()" class="w-full rounded-3xl p-4 text-lg sm:text-xl font-extrabold border-2 border-current shadow flex items-center justify-center gap-2">
+            <span aria-hidden="true">🏆</span>
+            <span>Descargar mi diploma</span>
+          </button>
+
+          <button onclick="shareAchievementWhatsApp()" class="w-full rounded-3xl p-4 text-lg sm:text-xl font-extrabold bg-emerald-700 hover:bg-emerald-800 text-white shadow flex items-center justify-center gap-2">
+            <span aria-hidden="true">💬</span>
+            <span>Enviar por WhatsApp</span>
+          </button>
+        </div>
 
         <button onclick="goHome()" class="btn-primary w-full rounded-3xl p-5 text-xl sm:text-2xl shadow-lg">
           🏠 Volver al Inicio
@@ -831,49 +884,48 @@
       ]
     };
 
-    // Rutinas específicas por objetivo / molestia
     const GOAL_ROUTINES = {
       adelgazar: [
-        { catId: "cardio", exIdx: 0 },   // Marcha rápida con braceo
-        { catId: "cardio", exIdx: 1 },   // Golpes alternos al frente
-        { catId: "fuerza", exIdx: 3 },   // Extensión de pierna con pausa
-        { catId: "cardio", exIdx: 2 },   // Tijeras sentado
-        { catId: "cardio", exIdx: 4 },   // Remo rápido en silla
-        { catId: "cardio", exIdx: 10 },  // Boxeo cruzado al frente
-        { catId: "cardio", exIdx: 12 },  // Escalador sentado
-        { catId: "calma", exIdx: 1 }     // Abrir brazos al inspirar (vuelta a la calma)
+        { catId: "cardio", exIdx: 0 },
+        { catId: "cardio", exIdx: 1 },
+        { catId: "fuerza", exIdx: 3 },
+        { catId: "cardio", exIdx: 2 },
+        { catId: "cardio", exIdx: 4 },
+        { catId: "cardio", exIdx: 10 },
+        { catId: "cardio", exIdx: 12 },
+        { catId: "calma", exIdx: 1 }
       ],
       cuello: [
-        { catId: "cuello", exIdx: 0 },  // Giro suave de cuello
-        { catId: "cuello", exIdx: 2 },  // Círculos de hombros atrás
-        { catId: "cuello", exIdx: 3 },  // Encogimiento y suelta
-        { catId: "cuello", exIdx: 10 }, // Deslizamiento de omóplatos atrás
-        { catId: "estiramientos", exIdx: 8 }, // Estiramiento lateral de cuello
-        { catId: "calma", exIdx: 12 }   // Automasaje circular en hombros
+        { catId: "cuello", exIdx: 0 },
+        { catId: "cuello", exIdx: 2 },
+        { catId: "cuello", exIdx: 3 },
+        { catId: "cuello", exIdx: 10 },
+        { catId: "estiramientos", exIdx: 8 },
+        { catId: "calma", exIdx: 12 }
       ],
       circulacion: [
-        { catId: "piernas", exIdx: 2 }, // Elevación de talones
-        { catId: "piernas", exIdx: 3 }, // Puntas de pies arriba
-        { catId: "piernas", exIdx: 6 }, // Balanceo punta-talón
-        { catId: "piernas", exIdx: 5 }, // Círculos de tobillo
-        { catId: "piernas", exIdx: 1 }, // Extensión alterna de pierna
-        { catId: "estiramientos", exIdx: 12 } // Estiramiento de gemelo sentado
+        { catId: "piernas", exIdx: 2 },
+        { catId: "piernas", exIdx: 3 },
+        { catId: "piernas", exIdx: 6 },
+        { catId: "piernas", exIdx: 5 },
+        { catId: "piernas", exIdx: 1 },
+        { catId: "estiramientos", exIdx: 12 }
       ],
       lumbar: [
-        { catId: "tronco", exIdx: 8 },  // Basculación pélvica sentado
-        { catId: "estiramientos", exIdx: 0 }, // Gato-Vaca sentado
-        { catId: "tronco", exIdx: 0 },  // Giro suave de cintura
-        { catId: "estiramientos", exIdx: 1 }, // Abrazo de rodilla al pecho
-        { catId: "estiramientos", exIdx: 3 }, // Estiramiento lateral largo
-        { catId: "calma", exIdx: 0 }    // Respiración abdominal profunda
+        { catId: "tronco", exIdx: 8 },
+        { catId: "estiramientos", exIdx: 0 },
+        { catId: "tronco", exIdx: 0 },
+        { catId: "estiramientos", exIdx: 1 },
+        { catId: "estiramientos", exIdx: 3 },
+        { catId: "calma", exIdx: 0 }
       ],
       mente: [
-        { catId: "coordinacion", exIdx: 0 },  // Mano a rodilla contraria
-        { catId: "coordinacion", exIdx: 1 },  // Brazo y pierna contrarios
-        { catId: "coordinacion", exIdx: 5 },  // Palma abierta y puño alternos
-        { catId: "coordinacion", exIdx: 11 }, // Un brazo sube y otro abre
-        { catId: "coordinacion", exIdx: 13 }, // Secuencia de dedos 1-2-3-4
-        { catId: "coordinacion", exIdx: 14 }  // Palmada arriba y toque de rodillas
+        { catId: "coordinacion", exIdx: 0 },
+        { catId: "coordinacion", exIdx: 1 },
+        { catId: "coordinacion", exIdx: 5 },
+        { catId: "coordinacion", exIdx: 11 },
+        { catId: "coordinacion", exIdx: 13 },
+        { catId: "coordinacion", exIdx: 14 }
       ]
     };
 
@@ -971,7 +1023,7 @@
 
         if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           const swCode = `
-            const CACHE = 'sillaactiva-v5';
+            const CACHE = 'sillaactiva-v6';
             self.addEventListener('install', e => {
               e.waitUntil(caches.open(CACHE).then(c => c.addAll([location.href])));
               self.skipWaiting();
@@ -1201,6 +1253,14 @@
 
     function openSafetyModal() {
       document.getElementById("safetyModal").classList.remove("hidden");
+    }
+
+    function openHelpModal() {
+      document.getElementById("helpModal").classList.remove("hidden");
+    }
+
+    function closeHelpModal() {
+      document.getElementById("helpModal").classList.add("hidden");
     }
 
     function toggleContrast() {
@@ -1581,7 +1641,6 @@
       toggleFavorite(ex.catId, ex.exIdx);
     }
 
-    // Sustituir el ejercicio actual por otro distinto de la misma categoría
     function swapCurrentExercise() {
       const currentEx = activeQueue[currentIndex];
       if (!currentEx || !currentEx.catId) return;
@@ -1685,6 +1744,22 @@
       `;
     }
 
+    function updateBreathGuide(show) {
+      const box = document.getElementById("breathGuideBox");
+      if (!show) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const cycleSec = timeLeft % 8;
+      const textEl = document.getElementById("breathGuideText");
+      if (cycleSec >= 4) {
+        textEl.textContent = "🌬️ Inspira despacio por la nariz (4s)...";
+      } else {
+        textEl.textContent = "😮‍💨 Suelta el aire muy suave (4s)...";
+      }
+    }
+
     function loadCurrentStep() {
       clearInterval(timerInterval);
       const cfg = INTENSITY_CONFIG[currentIntensity];
@@ -1708,6 +1783,7 @@
         document.getElementById("exerciseDesc").textContent = "Toma aire despacio por la nariz, suéltalo suave y prepárate.";
         document.getElementById("exerciseTip").textContent = "Zona: " + ex.categoryName;
         document.getElementById("svgContainer").innerHTML = buildChairSVG(ex.pose, "float");
+        updateBreathGuide(true);
         playTone(440, 0.25);
         speak(`Descansa ${cfg.rest} segundos. Siguiente ejercicio: ${ex.name}.`);
       } else {
@@ -1719,6 +1795,7 @@
         document.getElementById("exerciseDesc").textContent = ex.desc;
         document.getElementById("exerciseTip").textContent = `${ex.tip} · ${cfg.extraTip}`;
         document.getElementById("svgContainer").innerHTML = buildChairSVG(ex.pose, ex.anim);
+        updateBreathGuide(ex.catId === "calma");
         playTone(620, 0.22);
         speak(`${ex.name}. ${ex.desc}`);
       }
@@ -1738,6 +1815,11 @@
       if (isPaused) return;
       if (!isRestPhase) sessionSecondsWorked++;
       timeLeft--;
+
+      const ex = activeQueue[currentIndex];
+      if (isRestPhase || (ex && ex.catId === "calma")) {
+        updateBreathGuide(true);
+      }
 
       const halfPoint = Math.floor(totalPhaseTime / 2);
       if (!isRestPhase && !halfwayAnnounced && timeLeft === halfPoint && totalPhaseTime >= 20) {
@@ -1888,6 +1970,65 @@
           msgEl.textContent = "🌱 Prueba mañana una mini-rutina de 3 minutos y haz movimientos más cortos sin forzar.";
         }
       }
+    }
+
+    // Generación de Diploma / Tarjeta de Logro descargable en PNG
+    function downloadDiplomaImage() {
+      const history = JSON.parse(localStorage.getItem("sillaActiva_history") || "[]");
+      const totalSessions = history.length;
+      const totalMins = Math.max(1, Math.round(history.reduce((a, b) => a + (b.seconds || 0), 0) / 60));
+      const dateLabel = new Date().toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 600;
+      const ctx = canvas.getContext("2d");
+
+      // Fondo
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(0, 0, 900, 600);
+
+      // Marco doble
+      ctx.strokeStyle = "#1d4ed8";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(24, 24, 852, 552);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(44, 44, 812, 512);
+
+      // Textos
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#1d4ed8";
+      ctx.font = "bold 28px system-ui, sans-serif";
+      ctx.fillText("🪑 SILLAACTIVA · BIENESTAR EN MOVIMIENTO", 450, 115);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 46px system-ui, sans-serif";
+      ctx.fillText("¡LOGRO COMPLETADO!", 450, 195);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "600 26px system-ui, sans-serif";
+      ctx.fillText(`Hoy se han completado ${lastCompleteStats.count} ejercicios en silla`, 450, 260);
+      ctx.fillText(`Nivel ${lastCompleteStats.level} · ${dateLabel}`, 450, 302);
+
+      // Caja de métricas
+      ctx.fillStyle = "#eff6ff";
+      ctx.fillRect(130, 345, 640, 115);
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(130, 345, 640, 115);
+
+      ctx.fillStyle = "#1e3a8a";
+      ctx.font = "800 30px system-ui, sans-serif";
+      ctx.fillText(`🏆 ${totalSessions} sesiones   ·   ⏱️ ${totalMins} min activos`, 450, 412);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "italic 22px system-ui, sans-serif";
+      ctx.fillText("La constancia diaria es el mejor cuidado para tu cuerpo.", 450, 515);
+
+      const link = document.createElement("a");
+      link.download = `diploma-sillaactiva-${formatDateKey(new Date())}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
     }
 
     function openReminderModal() {
